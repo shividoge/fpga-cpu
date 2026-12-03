@@ -1,0 +1,22 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: YosysHQ/setup-oss-cad-suite@v4  # current Verilator
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r tb/cocotb/requirements.txt
+      - name: Lint
+        run: verilator --lint-only -Wall rtl/cpu_pkg.sv rtl/alu.sv rtl/regfile.sv rtl/cpu.sv --top-module cpu
+      - name: SystemVerilog testbenches
+        run: make test
+      - name: cocotb testbench
+        run: make cocotb PYTHON=python

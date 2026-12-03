@@ -1,0 +1,33 @@
+name: asic
+
+# RTL-to-GDSII for the registered ALU on the SkyWater SKY130 PDK with LibreLane
+# (synthesis, floorplan, placement, clock tree, routing, DRC/LVS, signoff timing).
+on:
+  push:
+    paths: ["rtl/cpu_pkg.sv", "rtl/alu.sv", "synth/alu_timing_top.sv", "asic/**", ".github/workflows/asic.yml"]
+  workflow_dispatch:
+
+jobs:
+  gds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install librelane==3.0.17
+      - name: Run LibreLane (Docker)
+        run: librelane --docker-no-tty --dockerized --run-tag ci asic/config.json
+      - name: Summarize
+        if: always()
+        run: python asic/summarize.py asic/runs/ci >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: asic-results
+          path: |
+            asic/runs/ci/final/metrics.json
+            asic/runs/ci/final/gds/
+            asic/runs/ci/*klayout-render*/*.png
+            asic/runs/ci/flow.log
