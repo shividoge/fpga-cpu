@@ -1,0 +1,10 @@
+build/
+*.jou
+*.log
+.Xil/
+.venv/
+__pycache__/
+sim_build/
+results.xml
+asic/runs/
+*.result.xml
