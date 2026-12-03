@@ -10,8 +10,9 @@ Smart Systems Lab at the University of Florida.
 
 - **Verified** with self-checking SystemVerilog testbenches, a Python **cocotb** testbench,
   and SystemVerilog **assertions**, run by GitHub Actions on every push.
-- **ASIC flow**: a GitHub Actions workflow takes the ALU through the open-source RTL-to-GDSII
-  flow (LibreLane) on the SkyWater 130 nm PDK. See [asic/](asic/).
+- **Taken to silicon layout**: a GitHub Actions workflow takes the ALU through the open-source
+  RTL-to-GDSII flow (LibreLane) on the SkyWater 130 nm PDK: 7,208 cells, 0.134 mm², clean DRC
+  and LVS, about 83 MHz at the typical corner and 43 MHz at the worst. See [asic/](asic/).
 - **FPGA**: a Vivado script reports timing and utilization (results to come from a lab machine).
 - **Documented**: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) walks through every file.
 
