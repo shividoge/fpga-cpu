@@ -43,6 +43,7 @@ module tb_alu;
     end
   endtask
 
+  alu_op_t check_ops [4] = '{ALU_ADD, ALU_SUB, ALU_MUL, ALU_DOT4};
   localparam logic [XLEN-1:0] MAX = '1;
   localparam logic [XLEN-1:0] MIN_S = {1'b1, {(XLEN-1){1'b0}}};
 
@@ -68,5 +69,4 @@ module tb_alu;
     $finish;
   end
 
-  alu_op_t check_ops [4] = '{ALU_ADD, ALU_SUB, ALU_MUL, ALU_DOT4};
 endmodule
